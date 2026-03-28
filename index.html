@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GSSS Gardley – Government Senior Secondary School</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0a2342;
+    --blue: #1a5276;
+    --mid-blue: #2e86c1;
+    --sky: #d6eaf8;
+    --green: #1e8449;
+    --light-green: #d5f5e3;
+    --gold: #d4ac0d;
+    --white: #ffffff;
+    --off-white: #f4f8fb;
+    --text: #1a1a2e;
+    --muted: #5d6d7e;
+    --border: #cdd9e5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Sans 3', sans-serif; color: var(--text); background: var(--white); }
+
+  /* ---- HEADER ---- */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: var(--white);
+    padding: 0;
+    position: sticky; top: 0; z-index: 1000;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .logo-area { display: flex; align-items: center; gap: 16px; }
+  .logo-circle {
+    width: 62px; height: 62px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--navy);
+    flex-shrink: 0; border: 3px solid var(--white);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .logo-text h1 { font-family: 'Playfair Display', serif; font-size: 1.45rem; letter-spacing: 0.5px; }
+  .logo-text p { font-size: 0.82rem; opacity: 0.85; letter-spacing: 0.8px; }
+  .header-meta { font-size: 0.78rem; opacity: 0.75; text-align: right; line-height: 1.6; }
+
+  nav {
+    display: flex; align-items: center; overflow-x: auto;
+    padding: 0 40px; background: rgba(0,0,0,0.2);
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: var(--white); text-decoration: none;
+    padding: 13px 16px; font-size: 0.88rem; font-weight: 600;
+    white-space: nowrap; letter-spacing: 0.4px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  nav a:hover { border-bottom-color: var(--gold); background: rgba(255,255,255,0.08); }
+
+  /* Hamburger */
+  .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.6rem; cursor: pointer; padding: 8px; }
+
+  /* ---- HERO ---- */
+  #home {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--blue) 55%, var(--mid-blue) 100%);
+    color: white; padding: 90px 40px 80px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #home::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block; background: var(--gold); color: var(--navy);
+    font-weight: 700; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 20px; margin-bottom: 22px;
+  }
+  #home h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 18px; line-height: 1.2; }
+  #home p { font-size: 1.05rem; opacity: 0.88; max-width: 640px; margin: 0 auto 36px; line-height: 1.7; }
+  .hero-cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .hero-card {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px; padding: 22px 28px; min-width: 160px;
+    backdrop-filter: blur(6px);
+  }
+  .hero-card .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .hero-card .label { font-size: 0.82rem; opacity: 0.85; margin-top: 4px; }
+
+  /* ---- PRINCIPAL ---- */
+  .principal-box {
+    background: var(--sky); border-left: 5px solid var(--mid-blue);
+    border-radius: 0 12px 12px 0; padding: 28px 32px;
+    max-width: 780px; margin: 50px auto; display: flex; gap: 24px; align-items: flex-start;
+  }
+  .principal-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--blue); display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; flex-shrink: 0;
+  }
+  .principal-box blockquote { font-size: 1rem; line-height: 1.7; color: var(--navy); font-style: italic; }
+  .principal-box cite { display: block; margin-top: 10px; font-style: normal; font-weight: 600; color: var(--blue); font-size: 0.9rem; }
+
+  /* ---- MISSION / VISION ---- */
+  .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 0 auto; }
+  .mv-card { border-radius: 14px; padding: 32px; }
+  .mv-card.mission { background: var(--navy); color: white; }
+  .mv-card.vision { background: var(--green); color: white; }
+  .mv-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 14px; }
+  .mv-card p { line-height: 1.75; opacity: 0.92; }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 72px 40px; }
+  section:nth-child(even) { background: var(--off-white); }
+  .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-blue); margin-bottom: 8px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); margin-bottom: 14px; }
+  .section-line { width: 50px; height: 4px; background: var(--gold); border-radius: 2px; margin-bottom: 40px; }
+  .section-header { text-align: center; }
+  .section-header .section-line { margin: 14px auto 40px; }
+
+  /* ---- ABOUT ---- */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; max-width: 1000px; margin: 0 auto; }
+  .about-text p { line-height: 1.8; color: var(--muted); margin-bottom: 16px; }
+  .info-list { list-style: none; }
+  .info-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+  .info-list li span.icon { font-size: 1.2rem; flex-shrink: 0; }
+  .info-list li strong { color: var(--navy); }
+  .achieve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .achieve-card { background: var(--navy); color: white; border-radius: 10px; padding: 20px; text-align: center; }
+  .achieve-card .a-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); }
+  .achieve-card .a-label { font-size: 0.8rem; opacity: 0.8; margin-top: 4px; }
+
+  /* ---- STAFF ---- */
+  .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .staff-card {
+    background: white; border-radius: 14px; padding: 28px 20px;
+    text-align: center; border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .staff-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .staff-avatar { width: 70px; height: 70px; border-radius: 50%; background: var(--sky); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 14px; border: 3px solid var(--mid-blue); }
+  .staff-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+  .staff-card .role { font-size: 0.82rem; color: var(--mid-blue); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .staff-card .qual { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+  /* ---- ACADEMICS ---- */
+  .academics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; max-width: 1100px; margin: 0 auto; }
+  .ac-card { border-radius: 12px; padding: 26px; border: 1px solid var(--border); background: white; }
+  .ac-card .ac-icon { font-size: 2rem; margin-bottom: 12px; }
+  .ac-card h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 10px; }
+  .ac-card ul { padding-left: 18px; color: var(--muted); font-size: 0.9rem; line-height: 1.8; }
+  .tag { display: inline-block; background: var(--sky); color: var(--blue); font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin: 3px 2px; }
+
+  /* ---- ADMISSIONS ---- */
+  .admission-flow { display: flex; gap: 0; max-width: 900px; margin: 0 auto 48px; flex-wrap: wrap; }
+  .step { flex: 1; min-width: 160px; text-align: center; position: relative; padding: 0 10px; }
+  .step::after { content: '→'; position: absolute; right: -12px; top: 28px; font-size: 1.4rem; color: var(--mid-blue); }
+  .step:last-child::after { display: none; }
+  .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--navy); color: white; font-family: 'Playfair Display', serif; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+  .step h4 { font-size: 0.95rem; color: var(--navy); font-weight: 600; margin-bottom: 6px; }
+  .docs-box { background: var(--light-green); border-radius: 12px; padding: 28px 32px; max-width: 700px; margin: 0 auto; }
+  .docs-box h4 { color: var(--green); font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
+  .docs-box ul { columns: 2; column-gap: 24px; color: var(--text); font-size: 0.92rem; padding-left: 18px; line-height: 2; }
+  .dates-table { width: 100%; max-width: 700px; margin: 30px auto 0; border-collapse: collapse; font-size: 0.92rem; }
+  .dates-table th { background: var(--navy); color: white; padding: 12px 18px; text-align: left; }
+  .dates-table td { padding: 11px 18px; border-bottom: 1px solid var(--border); }
+  .dates-table tr:nth-child(even) td { background: var(--sky); }
+
+  /* ---- GALLERY ---- */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .gallery-item { border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; position: relative; cursor: pointer; }
+  .gallery-item .placeholder {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    font-size: 2.5rem; color: white; font-size: 0.85rem;
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover .placeholder { transform: scale(1.05); }
+  .gallery-item span.emoji { font-size: 2.5rem; }
+  .g1 { background: linear-gradient(135deg, #1a5276, #2e86c1); }
+  .g2 { background: linear-gradient(135deg, #1e8449, #27ae60); }
+  .g3 { background: linear-gradient(135deg, #7d3c98, #a569bd); }
+  .g4 { background: linear-gradient(135deg, #b7950b, #d4ac0d); }
+  .g5 { background: linear-gradient(135deg, #922b21, #e74c3c); }
+  .g6 { background: linear-gradient(135deg, #117a65, #1abc9c); }
+
+  /* ---- NOTICES ---- */
+  .notice-list { max-width: 820px; margin: 0 auto; }
+  .notice-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px;
+    border: 1px solid var(--border); box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+  .notice-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .notice-date { background: var(--navy); color: white; border-radius: 10px; padding: 10px 14px; text-align: center; min-width: 56px; flex-shrink: 0; }
+  .notice-date .day { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1; }
+  .notice-date .mon { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; }
+  .notice-body h4 { color: var(--navy); font-size: 1rem; margin-bottom: 4px; }
+  .notice-body p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+  .badge-new { display: inline-block; background: var(--green); color: white; font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; padding: 2px 8px; border-radius: 10px; vertical-align: middle; margin-left: 8px; }
+
+  /* ---- STUDENT CORNER ---- */
+  .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; max-width: 1100px; margin: 0 auto; }
+  .sc-card {
+    background: white; border-radius: 14px; padding: 28px 24px;
+    border-top: 4px solid var(--mid-blue); box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .sc-card:hover { transform: translateY(-4px); }
+  .sc-card .sc-icon { font-size: 2rem; margin-bottom: 14px; }
+  .sc-card h4 { color: var(--navy); font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 8px; }
+  .sc-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+  .sc-card a { display: inline-block; margin-top: 14px; background: var(--sky); color: var(--blue); font-size: 0.82rem; font-weight: 600; padding: 7px 16px; border-radius: 20px; text-decoration: none; }
+  .sc-card a:hover { background: var(--mid-blue); color: white; }
+
+  /* ---- CONTACT ---- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 960px; margin: 0 auto; align-items: start; }
+  .contact-info-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+  .contact-icon { width: 46px; height: 46px; border-radius: 10px; background: var(--sky); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .contact-info-item h4 { color: var(--navy); font-weight: 700; font-size: 0.95rem; }
+  .contact-info-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-top: 2px; }
+  .map-placeholder {
+    background: linear-gradient(135deg, var(--sky), #aed6f1);
+    border-radius: 14px; height: 280px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 3rem;
+    color: var(--blue); gap: 10px;
+    border: 2px dashed var(--mid-blue);
+  }
+  .map-placeholder p { font-size: 0.9rem; color: var(--muted); }
+  .contact-form input, .contact-form textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 14px; margin-bottom: 14px; font-family: inherit; font-size: 0.92rem;
+    background: var(--off-white); transition: border-color 0.2s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--mid-blue); background: white; }
+  .contact-form textarea { min-height: 110px; resize: vertical; }
+  .btn-primary {
+    display: inline-block; background: var(--navy); color: white;
+    padding: 13px 30px; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+    border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--mid-blue); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.85);
+    padding: 50px 40px 24px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand h3 { font-family: 'Playfair Display', serif; color: white; font-size: 1.2rem; margin-bottom: 10px; }
+  .footer-brand p { font-size: 0.87rem; line-height: 1.7; opacity: 0.75; }
+  footer h4 { color: var(--gold); font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 8px; }
+  footer ul li a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  footer ul li a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; opacity: 0.6; flex-wrap: wrap; gap: 10px; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 800px) {
+    .header-top { padding: 12px 20px; }
+    nav { padding: 0 20px; display: none; flex-direction: column; align-items: stretch; }
+    nav.open { display: flex; }
+    nav a { padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .menu-toggle { display: block; }
+    section { padding: 50px 20px; }
+    #home { padding: 60px 20px 50px; }
+    .about-grid, .contact-grid, .mv-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .step::after { display: none; }
+    .admission-flow { flex-direction: column; gap: 16px; }
+    .docs-box ul { columns: 1; }
+    .achieve-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 500px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-cards { flex-direction: column; align-items: center; }
+    .principal-box { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo-area">
+      <div class="logo-circle">GG</div>
+      <div class="logo-text">
+        <h1>GSSS Gardley</h1>
+        <p>Government Senior Secondary School, Gardley</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      Affiliated: PSEB, Mohali<br>
+      Est. 1965 &nbsp;|&nbsp; Hoshiarpur, Punjab
+    </div>
+    <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#staff">Staff</a>
+    <a href="#academics">Academics</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#notices">Notices</a>
+    <a href="#student">Student Corner</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-badge">🎓 Est. 1965 – Shaping Futures</div>
+  <h2>Welcome to GSSS Gardley</h2>
+  <p>A premier government institution committed to academic excellence, character building, and holistic development for students of Gardley and surrounding villages.</p>
+  <div class="hero-cards">
+    <div class="hero-card"><div class="num">800+</div><div class="label">Students Enrolled</div></div>
+    <div class="hero-card"><div class="num">45+</div><div class="label">Dedicated Staff</div></div>
+    <div class="hero-card"><div class="num">58</div><div class="label">Years of Excellence</div></div>
+    <div class="hero-card"><div class="num">100%</div><div class="label">Board Pass Rate</div></div>
+  </div>
+</section>
+
+<div style="background: var(--off-white); padding: 20px 40px;">
+  <div class="principal-box">
+    <div class="principal-avatar">👨‍💼</div>
+    <div>
+      <blockquote>
+        "Education is the most powerful tool you can use to change the world. At GSSS Gardley, we are committed to nurturing every student's potential through quality teaching, a supportive environment, and strong values. We welcome all students and families to join our growing school community."
+      </blockquote>
+      <cite>— Principal, GSSS Gardley</cite>
+    </div>
+  </div>
+
+  <div class="mv-grid" style="max-width:900px; margin: 10px auto 30px;">
+    <div class="mv-card mission">
+      <h3>🎯 Our Mission</h3>
+      <p>To provide quality education to every student regardless of background, fostering intellectual curiosity, ethical values, and civic responsibility in a safe and inclusive environment.</p>
+    </div>
+    <div class="mv-card vision">
+      <h3>🌟 Our Vision</h3>
+      <p>To be the leading government school in Hoshiarpur district — recognized for academic achievement, cultural heritage, and producing responsible citizens who contribute meaningfully to society.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-label">Know Us Better</div>
+    <div class="section-title">About GSSS Gardley</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Government Senior Secondary School, Gardley was established in <strong>1965</strong> under the Government of Punjab. Over nearly six decades, the school has grown from a small primary institution to a full-fledged senior secondary school serving hundreds of students from Gardley, Kiri Pathana, and surrounding villages.</p>
+      <p>The school is affiliated with the <strong>Punjab School Education Board (PSEB), Mohali</strong> and follows the Punjab government curriculum. It offers classes from 6th to 12th standard with streams including Science, Commerce, and Arts.</p>
+      <p>The institution is known for its dedicated faculty, spacious classrooms, science laboratories, a well-stocked library, and active sports facilities.</p>
+      <ul class="info-list">
+        <li><span class="icon">🏫</span><div><strong>Affiliation:</strong> PSEB, Mohali (Affiliation No. PSEB/2024/XXXX)</div></li>
+        <li><span class="icon">📚</span><div><strong>Classes:</strong> 6th to 12th (Science, Commerce, Arts)</div></li>
+        <li><span class="icon">🗓</span><div><strong>Established:</strong> 1965</div></li>
+        <li><span class="icon">🏛</span><div><strong>Type:</strong> Government Co-educational School</div></li>
+        <li><span class="icon">📍</span><div><strong>Block:</strong> Garhshankar, District Hoshiarpur, Punjab</div></li>
+        <li><span class="icon">🌐</span><div><strong>Management:</strong> Department of School Education, Punjab</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="achieve-grid">
+        <div class="achieve-card"><div class="a-num">🏆</div><div class="a-label">District Science Olympiad Winners</div></div>
+        <div class="achieve-card"><div class="a-num">🎭</div><div class="a-label">Cultural Fest State Participants</div></div>
+        <div class="achieve-card"><div class="a-num">⚽</div><div class="a-label">District Sports Champions</div></div>
+        <div class="achieve-card"><div class="a-num">📖</div><div class="a-label">100% Literacy Drive</div></div>
+        <div class="achieve-card"><div class="a-num">🌱</div><div class="a-label">Green School Award</div></div>
+        <div class="achieve-card"><div class="a-num">🖥</div><div class="a-label">Smart Classroom Setup</div></div>
+      </div>
+      <div style="margin-top: 24px; background: white; border-radius: 12px; padding: 24px; border: 1px solid var(--border);">
+        <h4 style="color: var(--navy); font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 14px;">Infrastructure</h4>
+        <ul class="info-list">
+          <li><span class="icon">🏗</span><div>20+ Spacious Classrooms</div></li>
+          <li><span class="icon">🔬</span><div>Physics, Chemistry & Biology Labs</div></li>
+          <li><span class="icon">💻</span><div>Computer Lab with Internet Access</div></li>
+          <li><span class="icon">📚</span><div>Well-stocked Library</div></li>
+          <li><span class="icon">🏃</span><div>Sports Ground & Courts</div></li>
+          <li><span class="icon">🚻</span><div>Separate Washrooms for Boys & Girls</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="staff">
+  <div class="section-header">
+    <div class="section-label">Our Team</div>
+    <div class="section-title">Staff & Faculty</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="staff-grid">
+    <div class="staff-card"><div class="staff-avatar">👨‍💼</div><h4>Mr. Rajinder Singh</h4><div class="role">Principal</div><div class="qual">M.A. (Education), B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍🔬</div><h4>Mrs. Harpreet Kaur</h4><div class="role">Science (Physics)</div><div class="qual">M.Sc. Physics, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👨‍🔬</div><h4>Mr. Sukhwinder Singh</h4><div class="role">Science (Chemistry)</div><div class="qual">M.Sc. Chemistry, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍💻</div><h4>Mrs. Parminder Kaur</h4><div class="role">Mathematics</div><div class="qual">M.Sc. Maths, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👨‍🏫</div><h4>Mr. Gurmeet Lal</h4><div class="role">Social Studies</div><div class="qual">M.A. History, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍🏫</div><h4>Mrs. Anita Sharma</h4><div class="role">Punjabi & Hindi</div><div class="qual">M.A. Punjabi, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👨‍💻</div><h4>Mr. Navdeep Kumar</h4><div class="role">Computer Science</div><div class="qual">MCA, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍🎨</div><h4>Mrs. Simranjit Kaur</h4><div class="role">English</div><div class="qual">M.A. English, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">🧑‍🏫</div><h4>Mr. Balwant Rana</h4><div class="role">Physical Education</div><div class="qual">M.P.Ed, NIS Diploma</div></div>
+    <div class="staff-card"><div class="staff-avatar">👩‍🏫</div><h4>Mrs. Kulwinder Kaur</h4><div class="role">Commerce</div><div class="qual">M.Com, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">👨‍🏫</div><h4>Mr. Jaswant Singh</h4><div class="role">Biology</div><div class="qual">M.Sc. Zoology, B.Ed.</div></div>
+    <div class="staff-card"><div class="staff-avatar">🧑‍💼</div><h4>Mr. Darshan Lal</h4><div class="role">Head Clerk</div><div class="qual">B.A., Diploma Office Mgmt</div></div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics">
+  <div class="section-header">
+    <div class="section-label">Learning at GSSS Gardley</div>
+    <div class="section-title">Academics</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="academics-grid">
+    <div class="ac-card">
+      <div class="ac-icon">📖</div>
+      <h4>Middle School (6–8)</h4>
+      <ul>
+        <li>Punjabi, Hindi, English</li>
+        <li>Mathematics, Science</li>
+        <li>Social Studies</li>
+        <li>Computer Basics</li>
+        <li>Art & Physical Education</li>
+      </ul>
+    </div>
+    <div class="ac-card">
+      <div class="ac-icon">🔬</div>
+      <h4>Secondary (9–10)</h4>
+      <ul>
+        <li>Science (PCB/PCM)</li>
+        <li>Mathematics</li>
+        <li>Social Science</li>
+        <li>English & Punjabi/Hindi</li>
+        <li>IT & Computer Science</li>
+      </ul>
+    </div>
+    <div class="ac-card">
+      <div class="ac-icon">🧪</div>
+      <h4>Sr. Secondary – Science (11–12)</h4>
+      <ul>
+        <li>Physics, Chemistry</li>
+        <li>Biology / Mathematics</li>
+        <li>English & Punjabi</li>
+        <li>Computer Science (optional)</li>
+      </ul>
+    </div>
+    <div class="ac-card">
+      <div class="ac-icon">💼</div>
+      <h4>Sr. Secondary – Commerce (11–12)</h4>
+      <ul>
+        <li>Accountancy, Business Studies</li>
+        <li>Economics, English, Punjabi</li>
+        <li>Computer Science (optional)</li>
+        <li>Mathematics (optional)</li>
+      </ul>
+    </div>
+    <div class="ac-card">
+      <div class="ac-icon">🎨</div>
+      <h4>Sr. Secondary – Arts (11–12)</h4>
+      <ul>
+        <li>History, Political Science</li>
+        <li>Geography, Economics</li>
+        <li>Punjabi, Hindi, English</li>
+        <li>Fine Arts (optional)</li>
+      </ul>
+    </div>
+    <div class="ac-card">
+      <div class="ac-icon">📝</div>
+      <h4>Examination System</h4>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;">Follows PSEB guidelines:</p>
+      <span class="tag">Unit Tests</span>
+      <span class="tag">Half Yearly</span>
+      <span class="tag">Annual Board Exams</span>
+      <span class="tag">Practical Exams</span>
+      <span class="tag">Internal Assessment</span>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions">
+  <div class="section-header">
+    <div class="section-label">Join Our School</div>
+    <div class="section-title">Admission Process</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="admission-flow">
+    <div class="step"><div class="step-num">1</div><h4>Obtain Form</h4><p>Collect form from school office or download below</p></div>
+    <div class="step"><div class="step-num">2</div><h4>Fill & Submit</h4><p>Submit filled form with required documents</p></div>
+    <div class="step"><div class="step-num">3</div><h4>Verification</h4><p>Document & eligibility check by the school</p></div>
+    <div class="step"><div class="step-num">4</div><h4>Fee Payment</h4><p>Pay nominal fees at school counter</p></div>
+    <div class="step"><div class="step-num">5</div><h4>Enrollment</h4><p>Receive admission & class assignment</p></div>
+  </div>
+
+  <div class="docs-box">
+    <h4>📋 Required Documents</h4>
+    <ul>
+      <li>Previous class mark sheet / TC</li>
+      <li>Aadhar Card of student</li>
+      <li>Parent's Aadhar Card</li>
+      <li>Caste Certificate (if applicable)</li>
+      <li>Passport-size photographs (x4)</li>
+      <li>Residence proof</li>
+      <li>Medical fitness certificate</li>
+      <li>Migration certificate (if from other board)</li>
+    </ul>
+  </div>
+
+  <table class="dates-table">
+    <thead><tr><th>Class</th><th>Session</th><th>Admission Period</th><th>Eligibility</th></tr></thead>
+    <tbody>
+      <tr><td>6th</td><td>2025–26</td><td>April – June</td><td>Passed 5th from recognized school</td></tr>
+      <tr><td>9th</td><td>2025–26</td><td>April – June</td><td>Passed 8th from recognized school</td></tr>
+      <tr><td>11th (Sci)</td><td>2025–26</td><td>May – July</td><td>60%+ in 10th (PSEB/CBSE)</td></tr>
+      <tr><td>11th (Com/Arts)</td><td>2025–26</td><td>May – July</td><td>Passed 10th from recognized board</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-label">Life at GSSS Gardley</div>
+    <div class="section-title">Photo Gallery</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g1"><div class="placeholder"><span class="emoji">🏫</span>School Building</div></div>
+    <div class="gallery-item g2"><div class="placeholder"><span class="emoji">🎉</span>Annual Function</div></div>
+    <div class="gallery-item g3"><div class="placeholder"><span class="emoji">🔬</span>Science Lab</div></div>
+    <div class="gallery-item g4"><div class="placeholder"><span class="emoji">🏆</span>Sports Day</div></div>
+    <div class="gallery-item g5"><div class="placeholder"><span class="emoji">📚</span>Library</div></div>
+    <div class="gallery-item g6"><div class="placeholder"><span class="emoji">🎭</span>Cultural Event</div></div>
+    <div class="gallery-item g2"><div class="placeholder"><span class="emoji">🖥</span>Computer Lab</div></div>
+    <div class="gallery-item g1"><div class="placeholder"><span class="emoji">⚽</span>Sports Ground</div></div>
+    <div class="gallery-item g4"><div class="placeholder"><span class="emoji">🎨</span>Art Exhibition</div></div>
+  </div>
+</section>
+
+<!-- NOTICES -->
+<section id="notices">
+  <div class="section-header">
+    <div class="section-label">Stay Updated</div>
+    <div class="section-title">Notices & Announcements</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="notice-list">
+    <div class="notice-item">
+      <div class="notice-date"><div class="day">25</div><div class="mon">Mar</div></div>
+      <div class="notice-body"><h4>Half-Yearly Exam Schedule Released <span class="badge-new">NEW</span></h4><p>The timetable for Half-Yearly examinations (Classes 6–10) has been released. Students are advised to check the schedule on the school notice board.</p></div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-date"><div class="day">20</div><div class="mon">Mar</div></div>
+      <div class="notice-body"><h4>Admission Open for Session 2025–26 <span class="badge-new">NEW</span></h4><p>Admissions for Classes 6, 9, and 11 are now open. Visit the school office between 9 AM – 2 PM on working days.</p></div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-date"><div class="day">15</div><div class="mon">Mar</div></div>
+      <div class="notice-body"><h4>Annual Sports Day – April 5, 2025</h4><p>The Annual Sports Day will be held on April 5th. All students are requested to register for events by March 30th.</p></div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-date"><div class="day">10</div><div class="mon">Mar</div></div>
+      <div class="notice-body"><h4>Holiday Notice – Holi</h4><p>The school will remain closed on March 14th (Holi). Regular classes will resume on March 17th.</p></div>
+    </div>
+    <div class="notice-item">
+      <div class="notice-date"><div class="day">02</div><div class="mon">Mar</div></div>
+      <div class="notice-body"><h4>Class 10 & 12 PSEB Board Exam Instructions</h4><p>All appearing students must collect their admit cards from the school office. Carry valid ID proof on all exam days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT CORNER -->
+<section id="student">
+  <div class="section-header">
+    <div class="section-label">Resources for You</div>
+    <div class="section-title">Student Corner</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="student-grid">
+    <div class="sc-card"><div class="sc-icon">📄</div><h4>Study Materials</h4><p>Chapter-wise notes, summaries, and solved examples prepared by teachers for all classes and streams.</p><a href="#">Access Materials →</a></div>
+    <div class="sc-card"><div class="sc-icon">📝</div><h4>Assignments</h4><p>Weekly and monthly assignments uploaded subject-wise. Download and submit before the due date.</p><a href="#">View Assignments →</a></div>
+    <div class="sc-card"><div class="sc-icon">📊</div><h4>Results</h4><p>Unit test and half-yearly results are published here. Enter your roll number to view your scorecard.</p><a href="#">Check Results →</a></div>
+    <div class="sc-card"><div class="sc-icon">🗓</div><h4>Time Table</h4><p>Download the latest class-wise timetable for current academic session 2024–25.</p><a href="#">Download →</a></div>
+    <div class="sc-card"><div class="sc-icon">📅</div><h4>Holiday List</h4><p>Punjab government approved holiday calendar for the current academic year.</p><a href="#">View Holidays →</a></div>
+    <div class="sc-card"><div class="sc-icon">📋</div><h4>Syllabus</h4><p>PSEB-approved class-wise and subject-wise syllabus for Session 2024–25.</p><a href="#">Download Syllabus →</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-label">Get in Touch</div>
+    <div class="section-title">Contact Us</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-item"><div class="contact-icon">📍</div><div><h4>Address</h4><p>GSSS Gardley, Village Gardley,<br>Block Garhshankar, Dist. Hoshiarpur,<br>Punjab – 144527</p></div></div>
+      <div class="contact-info-item"><div class="contact-icon">📞</div><div><h4>Phone</h4><p>+91-XXXXX-XXXXX (Office)<br>+91-XXXXX-XXXXX (Principal)</p></div></div>
+      <div class="contact-info-item"><div class="contact-icon">✉️</div><div><h4>Email</h4><p>gsss.gardley@gmail.com<br>principal.gsssgardley@punjab.gov.in</p></div></div>
+      <div class="contact-info-item"><div class="contact-icon">⏰</div><div><h4>Office Hours</h4><p>Mon–Sat: 8:00 AM – 2:00 PM<br>Closed on Sundays & Public Holidays</p></div></div>
+
+      <div class="map-placeholder">
+        📍
+        <p>School Location – Gardley, Hoshiarpur</p>
+        <p style="font-size:0.8rem;">(Embed Google Maps iframe here)</p>
+      </div>
+    </div>
+    <div>
+      <h4 style="color: var(--navy); font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 20px;">Send a Message</h4>
+      <div class="contact-form">
+        <input type="text" placeholder="Your Full Name" />
+        <input type="email" placeholder="Email Address" />
+        <input type="tel" placeholder="Phone Number" />
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Your message..."></textarea>
+        <button class="btn-primary" onclick="alert('Thank you! We will get back to you soon.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🏫 GSSS Gardley</h3>
+      <p>Government Senior Secondary School, Gardley is a Punjab government institution dedicated to providing quality education to rural students since 1965. Affiliated to PSEB, Mohali.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#staff">Staff</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#student">Student Corner</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Important Links</h4>
+      <ul>
+        <li><a href="https://pseb.ac.in" target="_blank">PSEB Official</a></li>
+        <li><a href="https://educationpunjab.gov.in" target="_blank">Dept. of Education Punjab</a></li>
+        <li><a href="#">School RTI</a></li>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">UDISE Portal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 GSSS Gardley. All rights reserved. | Government of Punjab, Dept. of School Education</div>
+    <div>Designed for GSSS Gardley | Hoshiarpur, Punjab</div>
+  </div>
+</footer>
+
+</body>
+</html>
